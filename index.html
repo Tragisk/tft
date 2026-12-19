@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TFT">
+<title>TFT Guides</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="split">
+<header id="bar">
+  <button id="listBtn" aria-label="Alle setups">☰</button>
+  <div id="title">TFT Guides</div>
+  <div id="count"></div>
+  <button id="modeBtn" aria-label="Skift visning">Hel</button>
+</header>
+<main id="track"></main>
+
+<section id="list" hidden>
+  <div class="lhead">
+    <input id="q" type="search" placeholder="Søg champion, trait, navn…" autocomplete="off">
+    <button id="closeList" aria-label="Luk">✕</button>
+  </div>
+  <div id="grid"></div>
+</section>
+
+<div id="zoom" hidden><img alt=""></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "prodigy-malzahar",
+    "title": "Prodigy Malzahar",
+    "image": "setups/prodigy-malzahar.webp",
+    "split": 0.49,
+    "champions": ["Amumu", "Ekko", "Braum", "Baron Nashor", "Lux", "Neeko", "Alune", "Malzahar"],
+    "traits": ["5 Prodigy", "2 Juggernaut"],
+    "tags": ["Malzahar carry"],
+    "added": "2026-12-19"
+  }
+]

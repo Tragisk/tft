@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f1115"/>
+  <polygon points="256,60 426,158 426,354 256,452 86,354 86,158" fill="none" stroke="#7ee0c3" stroke-width="28"/>
+  <text x="256" y="300" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="128" fill="#e8eaed">TFT</text>
+</svg>
