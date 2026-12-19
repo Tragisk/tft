@@ -1,7 +1,7 @@
-// Cache-first for billeder, stale-while-revalidate for resten.
-// Nye setups dukker op automatisk: når setups.json ændrer sig, får appen besked.
-const CACHE = 'tft-v1';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'setups.json', 'manifest.webmanifest', 'icon.svg'];
+// Billeder: cache-first (de ændrer sig aldrig). App-filer: svar straks fra cache, opdatér i baggrunden.
+// Data fra Supabase hentes altid frisk (appen har sin egen kopi i localStorage til hurtig opstart).
+const CACHE = 'tft-v2';
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -15,35 +15,27 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
+  if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  const isImage = (url.origin === location.origin && url.pathname.includes('/setups/'))
+    || url.pathname.includes('/storage/v1/object/public/tft/');
 
-  // Billeder: navnene ændrer sig ikke, så cachen er nok
-  if (url.pathname.includes('/setups/')) {
+  if (isImage) {
     e.respondWith(caches.open(CACHE).then(async c => {
       const hit = await c.match(req);
       if (hit) return hit;
       const res = await fetch(req);
-      if (res.ok) c.put(req, res.clone());
+      if (res.ok || res.type === 'opaque') c.put(req, res.clone());
       return res;
     }));
     return;
   }
+  if (url.origin !== location.origin) return;
 
-  // Alt andet: svar straks fra cache, hent ny version i baggrunden
   e.respondWith(caches.open(CACHE).then(async c => {
     const hit = await c.match(req, { ignoreSearch: true });
-    const net = fetch(req, { cache: 'no-cache' }).then(async res => {
-      if (!res.ok) return res;
-      if (url.pathname.endsWith('/setups.json') && hit) {
-        const [a, b] = await Promise.all([hit.clone().text(), res.clone().text()]);
-        if (a !== b) {
-          await c.put(req, res.clone());
-          (await self.clients.matchAll()).forEach(cl => cl.postMessage('setups-updated'));
-          return res;
-        }
-      }
-      await c.put(req, res.clone());
+    const net = fetch(req, { cache: 'no-cache' }).then(res => {
+      if (res.ok) c.put(req, res.clone());
       return res;
     }).catch(() => hit);
     if (hit) { e.waitUntil(net); return hit; }
