@@ -77,7 +77,7 @@ function render(keepId) {
     return;
   }
   track.innerHTML = deck.map(s => `
-    <section class="slide" data-id="${esc(s.id)}">
+    <section class="slide${s.split === 0 ? ' nosplit' : ''}" data-id="${esc(s.id)}">
       <div class="pv"><img class="full" src="${esc(s.image)}" alt="${esc(s.title)}" decoding="async">${s.notes ? `<div class="note">${esc(s.notes)}</div>` : ''}</div>
       <div class="halves"><div class="half top"></div><div class="half bot"></div></div>
     </section>`).join('');
@@ -226,6 +226,7 @@ function openSheet(s, file) {
   F.fav.checked = s ? s.favorite : false;
   F.split.value = s ? (s.split || DEFAULT_SPLIT) : DEFAULT_SPLIT;
   F.split.oninput();
+  F.split.closest('label').hidden = !!(s && s.split === 0);
   $('#delBtn').hidden = !s;
   $('#saveBtn').disabled = false; $('#saveBtn').textContent = 'Gem';
   sheet.hidden = false; sheet.scrollTop = 0;
@@ -255,7 +256,7 @@ form.onsubmit = async e => {
     patch: F.patch.value.trim() || null,
     notes: F.notes.value.trim(),
     favorite: F.fav.checked,
-    split: Math.round(+F.split.value * 1000) / 1000
+    split: editing && editing.split === 0 ? 0 : Math.round(+F.split.value * 1000) / 1000
   };
   if (!fields.title) return F.title.focus();
   const btn = $('#saveBtn'); btn.disabled = true; btn.textContent = 'Gemmer…';

@@ -1,6 +1,6 @@
 // Billeder: cache-first (de ændrer sig aldrig). App-filer: svar straks fra cache, opdatér i baggrunden.
 // Data fra Supabase hentes altid frisk (appen har sin egen kopi i localStorage til hurtig opstart).
-const CACHE = 'tft-v2';
+const CACHE = 'tft-v3';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', e => {

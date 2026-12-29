@@ -43,6 +43,9 @@ textarea{resize:vertical}
   .half{flex:none;background-repeat:no-repeat;background-size:100% auto;border-radius:6px}
   .half.top{aspect-ratio:var(--ar1,1.56);width:min(calc(50cqw - 3px),calc(100cqh * var(--ar1,1.56)));background-position:top center}
   .half.bot{order:-1;aspect-ratio:var(--ar2,1.5);width:min(calc(50cqw - 3px),calc(100cqh * var(--ar2,1.5)));background-position:bottom center}
+  body.split .slide.nosplit{flex-direction:column;overflow-y:auto;align-items:center;padding:0 env(safe-area-inset-right) calc(16px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+  body.split .slide.nosplit .pv{display:block}
+  body.split .slide.nosplit .halves{display:none}
   .sbody{flex-direction:row!important}
   .prevcol{flex:0 0 40%}
   .prev img{max-height:58vh!important}
